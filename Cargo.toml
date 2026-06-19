@@ -1,0 +1,4 @@
+[package]
+name = "wasm-text-adventure-engine"
+publish = false
+edition = "2024"
