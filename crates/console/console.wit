@@ -19,3 +19,4 @@ world console {
   /// Select a choice and prepare the next block
   export select-choice: func(choice-id: u32);
 }
+

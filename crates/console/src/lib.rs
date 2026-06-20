@@ -1,3 +1,1 @@
-wasmtime::component::bindgen!({
-    path: "console.wit",
-});
+// Console library - bindings from console-wit are used by main.rs

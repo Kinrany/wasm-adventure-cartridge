@@ -6,3 +6,8 @@ edition = "2024"
 [dependencies]
 anyhow.workspace = true
 wasmtime.workspace = true
+console-wit = { path = "../console-wit" }
+
+[[bin]]
+name = "console"
+path = "src/main.rs"

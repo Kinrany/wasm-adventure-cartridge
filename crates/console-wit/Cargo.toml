@@ -1,0 +1,10 @@
+[package]
+name = "console-wit"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+wasmtime = { version = "45.0.2", default-features = false, features = [
+    "component-model",
+    "runtime",
+] }
