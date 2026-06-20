@@ -1,0 +1,11 @@
+[package]
+name = "cartridge"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+wasmtime.workspace = true
+console.workspace = true
+
+[lib]
+crate-type = ["cdylib"]

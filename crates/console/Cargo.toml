@@ -1,0 +1,8 @@
+[package]
+name = "console"
+publish = false
+edition = "2024"
+
+[dependencies]
+anyhow.workspace = true
+wasmtime.workspace = true

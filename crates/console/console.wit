@@ -1,0 +1,21 @@
+package kinrany:console;
+
+world console {
+  /// Initialize a new game
+  export save-new: func();
+
+  /// Save game state
+  export save-export: func() -> string;
+
+  /// Load game state
+  export save-import: func(in: string);
+
+  /// Run until the cartridge is waiting for a choice
+  export run: func() -> string;
+
+  /// Get the choices currently available
+  export get-choices: func() -> list<string>;
+
+  /// Select a choice and prepare the next block
+  export select-choice: func(choice-id: u32);
+}

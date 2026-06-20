@@ -1,16 +1,8 @@
-[package]
-name = "wasm-text-adventure-engine"
-publish = false
-edition = "2024"
+[workspace]
+resolver = "3"
+members = ["crates/*"]
 
-[[bin]]
-name = "wasm-adventure-runtime"
-path = "src/main.rs"
-
-[dependencies]
-wasmtime = "45.0.2"
+[workspace.dependencies]
 anyhow = "1.0.102"
-
-[lib]
-name = "wasm_adventure"
-path = "src/lib.rs"
+console.path = "crates/console"
+wasmtime = "45.0.2"
