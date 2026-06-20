@@ -2,3 +2,15 @@
 name = "wasm-text-adventure-engine"
 publish = false
 edition = "2024"
+
+[[bin]]
+name = "wasm-adventure-runtime"
+path = "src/main.rs"
+
+[dependencies]
+wasmtime = "45.0.2"
+anyhow = "1.0.102"
+
+[lib]
+name = "wasm_adventure"
+path = "src/lib.rs"
