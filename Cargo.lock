@@ -1197,7 +1197,7 @@ dependencies = [
 
 [[package]]
 name = "wasm-adventure-cartridge"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "wee_alloc",
  "wit-bindgen 0.58.0",
@@ -1214,7 +1214,7 @@ dependencies = [
 
 [[package]]
 name = "wasm-adventure-console-wit"
-version = "0.1.0"
+version = "0.0.0"
 dependencies = [
  "wasmtime",
 ]
