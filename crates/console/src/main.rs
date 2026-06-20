@@ -1,12 +1,17 @@
-use anyhow::Result;
-use console_wit::Console;
 use std::io::{self, Write};
-use wasmtime::component::*;
-use wasmtime::{Config, Engine, Store};
+
+use anyhow::{Context, Result};
+use wasm_adventure_console_wit::Console;
+use wasmtime::{
+    Config, Engine, Store,
+    component::{Component, Linker},
+};
 
 fn main() -> Result<()> {
     // Load the cartridge component
-    let cartridge_path = "cartridge.wasm";
+    let cartridge_path = std::env::args_os()
+        .nth(1)
+        .context("expected cartridge path")?;
     let cartridge_bytes = std::fs::read(cartridge_path)?;
 
     // Create engine with component model
@@ -40,17 +45,17 @@ fn main() -> Result<()> {
 
         // Display choices
         for (idx, choice) in choices.iter().enumerate() {
-            println!("{}. {}", idx + 1, choice);
+            println!("{}. {}", idx, choice);
         }
 
         // Get user input
-        print!("\nYour choice (1-{}): ", choices.len());
+        print!("\nYour choice (0-{}): ", choices.len() - 1);
         io::stdout().flush()?;
 
         let mut input = String::new();
         io::stdin().read_line(&mut input)?;
 
-        let choice_idx = input.trim().parse::<u32>()? - 1;
+        let choice_idx = input.trim().parse::<u32>()?;
 
         if choice_idx as usize >= choices.len() {
             println!("Invalid choice!");

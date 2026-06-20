@@ -71,14 +71,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cartridge"
-version = "0.1.0"
-dependencies = [
- "wee_alloc",
- "wit-bindgen 0.58.0",
-]
-
-[[package]]
 name = "cc"
 version = "1.2.65"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -109,22 +101,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
 dependencies = [
  "thiserror 2.0.18",
-]
-
-[[package]]
-name = "console"
-version = "0.0.0"
-dependencies = [
- "anyhow",
- "console-wit",
- "wasmtime",
-]
-
-[[package]]
-name = "console-wit"
-version = "0.1.0"
-dependencies = [
- "wasmtime",
 ]
 
 [[package]]
@@ -1217,6 +1193,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b67efb37e106e55ce722a510d6b5f9c17f083e5fc79afc2badeb12cc313d9487"
 dependencies = [
  "wit-bindgen 0.57.1",
+]
+
+[[package]]
+name = "wasm-adventure-cartridge"
+version = "0.1.0"
+dependencies = [
+ "wee_alloc",
+ "wit-bindgen 0.58.0",
+]
+
+[[package]]
+name = "wasm-adventure-console"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "wasm-adventure-console-wit",
+ "wasmtime",
+]
+
+[[package]]
+name = "wasm-adventure-console-wit"
+version = "0.1.0"
+dependencies = [
+ "wasmtime",
 ]
 
 [[package]]

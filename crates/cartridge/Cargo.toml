@@ -1,5 +1,5 @@
 [package]
-name = "cartridge"
+name = "wasm-adventure-cartridge"
 version = "0.1.0"
 edition = "2024"
 

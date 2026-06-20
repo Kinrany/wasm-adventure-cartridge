@@ -2,41 +2,31 @@
 
 # Build console-wit bindings (host)
 build-console-wit:
-    cargo build -p console-wit
-
-# Build cartridge to core WASM module
-build-cartridge-core:
-    cargo build -p cartridge --target wasm32-unknown-unknown
-
-# Embed WIT metadata into core module
-embed-wit: build-cartridge-core
-    wasm-tools component embed cartridge.wit \
-        target/wasm32-unknown-unknown/debug/cartridge.wasm \
-        -o cartridge-embedded.wasm
-
-# Convert embedded module to component
-build-cartridge-component: embed-wit
-    wasm-tools component new cartridge-embedded.wasm -o cartridge.wasm
+    cargo build -p wasm-adventure-console-wit
 
 # Build console runtime
 build-console: build-console-wit
-    cargo build -p console
+    cargo build -p wasm-adventure-console
+
+# Build cartridge to core WASM module
+build-cartridge:
+    cargo build -p wasm-adventure-cartridge --target wasm32-unknown-unknown \
+        && wasm-tools component embed cartridge.wit \
+            target/wasm32-unknown-unknown/debug/cartridge.wasm \
+            -o target/wasm32-unknown-unknown/debug/cartridge-embedded.wasm \
+        && wasm-tools component new \
+            target/wasm32-unknown-unknown/debug/cartridge-embedded.wasm \
+            -o target/wasm32-unknown-unknown/debug/cartridge-component.wasm
 
 # Full build: cartridge component + console
-build: build-cartridge-component build-console
+build: build-console build-cartridge
 
 # Run the game (requires build to have run first)
 run: build
-    cargo run -p console
-
-# Clean all artifacts
-clean:
-    cargo clean
-    rm -f cartridge.wasm cartridge-embedded.wasm
-
-# Watch for changes and rebuild (requires cargo-watch)
-watch:
-    cargo watch -x 'just build'
+    #!/usr/bin/env sh
+    cargo run -p wasm-adventure-console \
+        target/wasm32-unknown-unknown/debug/cartridge-component.wasm \
+        < /dev/stdin
 
 # Show all available tasks
 help:

@@ -1,13 +1,9 @@
 [package]
-name = "console"
+name = "wasm-adventure-console"
 publish = false
 edition = "2024"
 
 [dependencies]
-anyhow.workspace = true
-wasmtime.workspace = true
-console-wit = { path = "../console-wit" }
-
-[[bin]]
-name = "console"
-path = "src/main.rs"
+anyhow = "1.0.102"
+wasmtime = "45.0.2"
+wasm-adventure-console-wit = { path = "../console-wit" }
