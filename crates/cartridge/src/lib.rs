@@ -3,7 +3,7 @@ mod game;
 use self::game::Game;
 
 wit_bindgen::generate!({
-    path: "../../console.wit",
+    path: "../../cartridge.wit",
     world: "console",
     export_macro_name: "export",
 });

@@ -10,7 +10,7 @@ build-cartridge-core:
 
 # Embed WIT metadata into core module
 embed-wit: build-cartridge-core
-    wasm-tools component embed console.wit \
+    wasm-tools component embed cartridge.wit \
         target/wasm32-unknown-unknown/debug/cartridge.wasm \
         -o cartridge-embedded.wasm
 

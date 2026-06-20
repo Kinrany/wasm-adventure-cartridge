@@ -1,4 +1,4 @@
 wasmtime::component::bindgen!({
-    path: "../../console.wit",
+    path: "../../cartridge.wit",
     world: "console",
 });
