@@ -1,25 +1,14 @@
 # Design Notes
 
-## Certainties
+ - We only handle input-output between the console (host VM) and the cartridge
+   (WASM module). Game state tracking is included in the cartridge and not in
+   scope for this project.
+ - The cartridge file format is a raw `.wasm` with a custom extension.
+ - The game progresses as follows: a block of text and the list of choices are
+   displayed, then the cartridge waits for a selection.
+ - The console is in charge of driving the cartridge, but the cartridge decides
+   whether it's waiting for a selection or printing the text or the choices.
 
-### Module Scope
-- The WASM module is responsible for all state tracking (variables, flags, inventory, etc.)
-- We only need to handle input-output between the host and the module
-- Module contents are opaque—no requirement to parse or inspect them
+## Features
 
-### Game Loop
-- The host interpreter owns the game loop, not the adventure module
-- The module provides an interface that the host calls to drive gameplay
-
-### File Format
-- Start with a single raw `.wasm` file with a custom extension (not v1)
-- Future: support archives (e.g., wasm + metadata + assets) with `main.wasm` inside
-- No v1 support for: save/load functionality, multi-file packaging
-
-### Non-Goals
-- Converting from our format to other formats (one-way only: into WASM)
-
-## Open Questions
-- What is the ABI/interface between host and module? (init, get_state, choose, render, etc.)
-- How is "choice" represented? (numeric IDs, indices, structured data?)
-- What data types flow across the host-module boundary?
+ - Start new game, save game, load game. Saves are raw bytes.
