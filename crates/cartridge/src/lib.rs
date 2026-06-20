@@ -16,6 +16,7 @@ thread_local! {
 enum GameBlock {
     Start,
     Forest,
+    GameOver,
 }
 
 struct GameState {
@@ -39,6 +40,7 @@ impl GameState {
                  The trees grow thicker, and strange sounds echo around you.\n\
                  What do you do?"
                 .to_string(),
+            GameBlock::GameOver => "The End.".to_string(),
         }
     }
 
@@ -46,17 +48,27 @@ impl GameState {
         match self.current_block {
             GameBlock::Start => vec!["Look around".to_string(), "Walk deeper".to_string()],
             GameBlock::Forest => vec!["Continue exploring".to_string(), "Turn back".to_string()],
+            GameBlock::GameOver => vec![],
         }
     }
 
-    fn advance_from_choice(&mut self, _choice_id: u32) {
+    fn advance_from_choice(&mut self, choice_id: u32) {
         match self.current_block {
             GameBlock::Start => {
-                self.current_block = GameBlock::Forest;
+                if choice_id == 1 {
+                    self.current_block = GameBlock::GameOver;
+                } else {
+                    self.current_block = GameBlock::Forest;
+                }
             }
             GameBlock::Forest => {
-                self.current_block = GameBlock::Start;
+                if choice_id == 0 {
+                    self.current_block = GameBlock::GameOver;
+                } else {
+                    self.current_block = GameBlock::Start;
+                }
             }
+            GameBlock::GameOver => {}
         }
     }
 
@@ -65,11 +77,11 @@ impl GameState {
     }
 
     fn import_state(&mut self, data: &str) {
-        if data.contains("Forest") {
-            self.current_block = GameBlock::Forest;
-        } else {
-            self.current_block = GameBlock::Start;
-        }
+        self.current_block = match data {
+            "Forest" => GameBlock::Forest,
+            "GameOver" => GameBlock::GameOver,
+            _ => GameBlock::Start,
+        };
     }
 }
 
